@@ -1,0 +1,38 @@
+
+name: FireFlink Suite Execution
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  execute-suite:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger FireFlink Suite via CURL
+        run: |
+          curl --location 'https://app.v3.fireflink.com/dashboardexecution/optimize/v3/public/cicd/default-machine' \
+          --header "Content-Type: application/json" \
+          --data-raw '{
+            "suiteId" : "SUITE_ea46058c-43f9-4700-a8c5-d8358105af4e",
+            "waitConfig" : {
+              "captureScreenshots" : "failedSteps",
+              "captureVideos" : "notCapture",
+              "delayBetweenSteps" : "2",
+              "delayBetweenStepsUnit" : "Seconds",
+              "explicitWait" : "10",
+              "explicitWaitUnit" : "Seconds",
+              "implicitWait" : "10",
+              "implicitWaitUnit" : "Seconds",
+              "terminateScriptIfTakesMoreTime" : "10",
+              "terminateScriptUnit" : "Minutes",
+              "terminateSuiteIfTakesMoreTime" : "10",
+              "terminateSuiteUnit" : "Hours"
+            },
+            "licenseId" : "LIC26219",
+            "accessToken" : "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik1Oc29LVVhCTEtLcE9uWlZRTFplaHBwaGhsd0lKV0JhQXh0NGRpczA2VzAifQ.eyJleHAiOjE3NzEwNzEyMTgsImlhdCI6MTc3MTA2MDIyOSwianRpIjoib25ydG5hOjdkNDk3MGU4LTZkNmYtNDMwNS05MjY4LWI1MDY4MTdkYzBmMCIsImlzcyI6Imh0dHBzOi8vYXBwLnYzLmZpcmVmbGluay5jb206MzAxMDEvcmVhbG1zL0ZpcmVGbGluayIsInN1YiI6ImY6ODg5MjliMDAtNzNiOC00NzRmLWJiYmMtZGIyZTFhM2UwNzk4OmppbmlzaGFAZmlyZWZsaW5rLmNvbSIsInR5cCI6IkJlYXJlciIsImF6cCI6InRhcmdldC1jbGllbnQiLCJzaWQiOiI4NDQ1MjJjMy0wODlkLTQzMjgtODFiMy1iMzhlNDM1NWIwOTkiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIioiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsImN1cnJlbnRMaWNlbnNlSWQiOiJMSUMyNjIxOSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiY3VycmVudFByaXZpbGVnZSI6IkFkbWluIiwiZnVsbE5hbWUiOiJKaW5pc2hhIiwiYWN0aXZhdGlvblN0YXR1cyI6IkFDVElWRSIsInByaXZpbGVnZSI6IkFkbWluIiwibGljZW5zZU5hbWUiOiJmaXJlLWZsaW5rLUxJQzI2MjE5IiwicHJlZmVycmVkX3VzZXJuYW1lIjoiSmluaXNoYSIsInVzZXJOYW1lIjoiamluaXNoYUBmaXJlZmxpbmsuY29tIiwiYmlsbGluZ0N5Y2xlIjoiSGFsZlllYXJseSIsImlkIjoiVVNSMTAxNTAzMzMiLCJsaWNlbnNlSWQiOiJMSUMyNjIxOSIsImVtYWlsIjoiamluaXNoYUBmaXJlZmxpbmsuY29tIn0.lrjEq_wTLvq4TqMvJHsaq0SOnWVWXaIUI8nkGh-cIKabtugw0GznuJ-sJmxFY9wAwlrFL6ytT5jbNUzuvYBfYiLirtkl1noTXmec0YV0y50xHgzp4GXU5tynbIIoAqsrszPiNJbpFfRtrE_NZQao0WtcIHWUDUeyEDcuRT5-YfRDhmI-EmuO7VhmwT-YXX7DFDVv4zNltUNZ6zvg0qyxyiIpKPsT9Rmasjsn4Y7yyeuZwpackhfuzKsbG5FGAaktj41NVKjBsc5DZU312yiP8a8wnBV4Mq7PwA2sAyHT4ug0a4O4oG-uAtHuYbdbRa2c4yw0MoJ4hvW6Ju062bSdUQ",
+            "projectId" : "PJT1516"
+          }'
